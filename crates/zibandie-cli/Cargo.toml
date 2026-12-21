@@ -1,0 +1,16 @@
+[package]
+name = "zibandie-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Taiwan Purple Crow Butterfly (zibandie) — standalone CLI for ISO 14064-1 GHG inventory, ISO 14067 BOM PCF, EU CBAM & Taiwan carbon fee, LMDI attribution, and PCAF/IPCC DQR"
+
+[[bin]]
+name = "zibandie"
+path = "src/main.rs"
+
+[dependencies]
+zibandie-core = { path = "../zibandie-core" }
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

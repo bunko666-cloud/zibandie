@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  test-core-and-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test zibandie-core and zibandie-cli
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test -p zibandie-core -p zibandie-cli
+      - name: Build release CLI and smoke test
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo build --release -p zibandie-cli
+          ./target/release/zibandie version
+          ./target/release/zibandie gwp100 --gas CH4_fossil --mass-kg 10
+          ./target/release/zibandie bom-pcf --bom '[{"parent":"EV-PACK","child":"MOD-CELL","qty":4},{"parent":"MOD-CELL","child":"CELL-LFP","qty":12,"scrap_rate":0.04}]' --factors '[{"item":"CELL-LFP","material_ef":10}]'

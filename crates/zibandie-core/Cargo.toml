@@ -1,0 +1,10 @@
+[package]
+name = "zibandie-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Taiwan Purple Crow Butterfly (zibandie) — pure-Rust fixed-point ISO 14064-1 GHG inventory, ISO 14067 BOM product carbon footprint, EU CBAM & Taiwan carbon fee, LMDI attribution, and PCAF/IPCC DQR engine"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
